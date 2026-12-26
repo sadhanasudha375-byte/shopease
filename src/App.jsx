@@ -1,56 +1,71 @@
 
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [message, setMessage] = useState('')
+  const [messages, setMessages] = useState([
+    {
+      text: 'Hello! Welcome to Chatbot. How can I help you today?',
+      sender: 'bot'
+    }
+  ])
+
+  const sendMessage = () => {
+    if (message.trim() === '') return
+
+    const userMessage = message
+
+    setMessages((prev) => [
+      ...prev,
+      { text: userMessage, sender: 'user' }
+    ])
+
+    setMessage('')
+
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          text: 'Thank you for your message! I am your chatbot assistant.',
+          sender: 'bot'
+        }
+      ])
+    }, 500)
+  }
+
   return (
-    <div className="container">
+    <div className="chat-container">
+      <header className="chat-header">
+        <h2>Chatbot</h2>
+        <p>Your Smart Chat Assistant</p>
+      </header>
 
-      <nav className="navbar">
-        <h2>ShopEase</h2>
-        <div className="menu">
-          <a href="#home">Home</a>
-          <a href="#products">Products</a>
-          <a href="#cart">Cart 🛒</a>
-        </div>
-      </nav>
-
-      <section className="hero" id="home">
-        <h1>Welcome to ShopEase!</h1>
-        <p>Your one-stop destination for online shopping.</p>
-        <a href="#products" className="shop-btn">Shop Now</a>
-      </section>
-
-      <section className="products" id="products">
-        <h2>Our Products</h2>
-        <p>Explore our latest collections.</p>
-
-        <div className="product-list">
-          <div className="product-card">
-            <div className="product-image">👕</div>
-            <h3>Fashion T-Shirt</h3>
-            <h3 className="price">₹499</h3>
-            <button>Add to Cart</button>
+      <div className="chat-body">
+        {messages.map((msg, index) => (
+          <div key={index} className={`message ${msg.sender}`}>
+            {msg.text}
           </div>
+        ))}
+      </div>
 
-          <div className="product-card">
-            <div className="product-image">🎧</div>
-            <h3>Wireless Headphones</h3>
-            <h3 className="price">₹999</h3>
-            <button>Add to Cart</button>
-          </div>
+      <div className="chat-input">
+        <input
+          type="text"
+          placeholder="Type your message..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') sendMessage()
+          }}
+        />
 
-          <div className="product-card">
-            <div className="product-image">⌚</div>
-            <h3>Smart Watch</h3>
-            <h3 className="price">₹1,499</h3>
-            <button>Add to Cart</button>
-          </div>
-        </div>
-      </section>
-
+        <button onClick={sendMessage}>
+          Send
+        </button>
+      </div>
     </div>
   )
 }
 
 export default App
-
